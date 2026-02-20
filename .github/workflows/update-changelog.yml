@@ -1,0 +1,114 @@
+name: Update Changelog
+
+on:
+  push:
+    branches: [master]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  update-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update Changelog on Push
+        if: github.event_name == 'push'
+        run: |
+          # Get the PR associated with the latest commit
+          COMMIT_SHA="${{ github.sha }}"
+          PR_NUMBER=$(gh pr list --state merged --head $COMMIT_SHA --json number -q '.[0].number' || echo "")
+
+          if [ -n "$PR_NUMBER" ]; then
+            PR_TITLE=$(gh pr view $PR_NUMBER --json title -q '.title')
+            PR_BODY=$(gh pr view $PR_NUMBER --json body -q '.body' | sed 's/^/  /')
+
+            # Add to [Unreleased] section
+            NEW_ENTRY="### Changed\n- $PR_TITLE\n\n$PR_BODY\n\n"
+
+            # Insert after ## [Unreleased]
+            sed -i "/## \[Unreleased\]/a\\$NEW_ENTRY" CHANGELOG.md
+          fi
+
+      - name: Update Changelog on Release
+        if: github.event_name == 'release'
+        run: |
+          # Get the release tag and body
+          RELEASE_TAG="${{ github.event.release.tag_name }}"
+          RELEASE_BODY="${{ github.event.release.body }}"
+
+          # Format the date
+          RELEASE_DATE=$(date +%Y-%m-%d)
+
+          # Replace [Unreleased] with a versioned section safely (supports multiline body and special chars)
+          RELEASE_BODY_FILE=$(mktemp)
+          printf "%s\n" "$RELEASE_BODY" > "$RELEASE_BODY_FILE"
+
+          awk -v tag="$RELEASE_TAG" -v rel_date="$RELEASE_DATE" -v body_file="$RELEASE_BODY_FILE" '
+            BEGIN {
+              body = ""
+              while ((getline line < body_file) > 0) {
+                body = body line "\n"
+              }
+              close(body_file)
+            }
+            {
+              if (!done && $0 == "## [Unreleased]") {
+                print "## [" tag "] - " rel_date
+                print ""
+                if (length(body) > 0) {
+                  printf "%s", body
+                }
+                print ""
+                print "## [Unreleased]"
+                done = 1
+                next
+              }
+              print
+            }
+            END {
+              if (!done) {
+                print "## [" tag "] - " rel_date
+                print ""
+                if (length(body) > 0) {
+                  printf "%s", body
+                }
+                print ""
+                print "## [Unreleased]"
+              }
+            }
+          ' CHANGELOG.md > CHANGELOG.md.tmp
+
+          mv CHANGELOG.md.tmp CHANGELOG.md
+          rm -f "$RELEASE_BODY_FILE"
+
+      - name: Commit and push changes
+        run: |
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git config --local user.email "action@github.com"
+            git config --local user.name "GitHub Action"
+            git add CHANGELOG.md
+            if [ "${{ github.event_name }}" == "push" ]; then
+              git commit -m "Update changelog for merged PR"
+              git push
+            else
+              git commit -m "Update changelog for release ${{ github.event.release.tag_name }}"
+              TARGET_BRANCH="${{ github.event.release.target_commitish }}"
+              DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
+              if git ls-remote --exit-code --heads origin "$TARGET_BRANCH" > /dev/null 2>&1; then
+                git push origin HEAD:"$TARGET_BRANCH"
+              else
+                echo "Release target_commitish '$TARGET_BRANCH' is not a remote branch; pushing to '$DEFAULT_BRANCH' instead."
+                git push origin HEAD:"$DEFAULT_BRANCH"
+              fi
+            fi
+          fi

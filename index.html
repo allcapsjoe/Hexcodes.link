@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8" />
+		<title>hexcodes.link</title>
+		<meta name="google" content="notranslate" />
+		<meta http-equiv="Content-Language" content="en_US" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<link href="//netdna.bootstrapcdn.com/twitter-bootstrap/2.1.1/css/bootstrap-combined.min.css" rel="stylesheet">
+		<meta name="description" content="A web application to help web developers and designers see how different background and text colors compliment each other." />
+		<meta name="keywords" content="html,css,hexcodes,color,black,white,readability,web design, web development,joe apple,jquery,bootstrap,design tool,free web app,freestuff" />
+
+		<link rel="apple-touch-icon" sizes="57x57" href="/apple-touch-icon-57x57.png">
+		<link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon-60x60.png">
+		<link rel="apple-touch-icon" sizes="72x72" href="/apple-touch-icon-72x72.png">
+		<link rel="apple-touch-icon" sizes="76x76" href="/apple-touch-icon-76x76.png">
+		<link rel="apple-touch-icon" sizes="114x114" href="/apple-touch-icon-114x114.png">
+		<link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
+		<link rel="apple-touch-icon" sizes="144x144" href="/apple-touch-icon-144x144.png">
+		<link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+		<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+		<link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+		<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+		<link rel="manifest" href="/manifest.json">
+		<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+		<meta name="msapplication-TileColor" content="#da532c">
+		<meta name="msapplication-TileImage" content="/mstile-144x144.png">
+		<meta name="theme-color" content="#ffffff">
+		<style>
+			.show-grid [class*="span"] {
+				background: none repeat scroll 0 0 #EEEEEE;
+				border-radius: 3px 3px 3px 3px;
+				line-height: 30px;
+				min-height: 30px;
+				text-align: center;
+			}
+			a:link{text-decoration:none;}
+			.infotext{margin-top:5px;}
+			.bl{color:black;}
+			.wh{color:white;}
+			.span1{padding:0px 7px;}
+			#thefield{width:65px;margin-left:70px;}
+			.btn-copy{margin-left: 10px;}
+			.alert-copied{display: none}
+		</style>
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="animate.css">
+		<script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+		<script src="jquery.url.js"></script>
+		<script src="clipboard.min.js"></script>
+		<script src="//netdna.bootstrapcdn.com/twitter-bootstrap/2.1.1/js/bootstrap.min.js"></script>
+		<script>
+			var colors = [
+				"FFFFFF","FFFFCC","FFFF99","FFFF66","FFFF33","FFFF00",
+				"FFCCFF","FFCCCC","FFCC99","FFCC66","FFCC33","FFCC00",
+				"FF99FF","FF99CC","FF9999","FF9966","FF9933","FF9900",
+				"FF66FF","FF66CC","FF6699","FF6666","FF6633","FF6600",
+				"FF33FF","FF33CC","FF3399","FF3366","FF3333","FF3300",
+				"FF00FF","FF00CC","FF0099","FF0066","FF0033","FF0000",
+				"CCFFFF","CCFFCC","CCFF99","CCFF66","CCFF33","CCFF00",
+				"CCCCFF","CCCCCC","CCCC99","CCCC66","CCCC33","CCCC00",
+				"CC99FF","CC99CC","CC9999","CC9966","CC9933","CC9900",
+				"CC66FF","CC66CC","CC6699","CC6666","CC6633","CC6600",
+				"CC33FF","CC33CC","CC3399","CC3366","CC3333","CC3300",
+				"CC00FF","CC00CC","CC0099","CC0066","CC0033","CC0000",
+				"99FFFF","99FFCC","99FF99","99FF66","99FF33","99FF00",
+				"99CCFF","99CCCC","99CC99","99CC66","99CC33","99CC00",
+				"9999FF","9999CC","999999","999966","999933","999900",
+				"9966FF","9966CC","996699","996666","996633","996600",
+				"9933FF","9933CC","993399","993366","993333","993300",
+				"9900FF","9900CC","990099","990066","990033","990000",
+				"66FFFF","66FFCC","66FF99","66FF66","66FF33","66FF00",
+				"66CCFF","66CCCC","66CC99","66CC66","66CC33","66CC00",
+				"6699FF","6699CC","669999","669966","669933","669900",
+				"6666FF","6666CC","666699","666666","666633","666600",
+				"6633FF","6633CC","663399","663366","663333","663300",
+				"6600FF","6600CC","660099","660066","660033","660000",
+				"33FFFF","33FFCC","33FF99","33FF66","33FF33","33FF00",
+				"33CCFF","33CCCC","33CC99","33CC66","33CC33","33CC00",
+				"3399FF","3399CC","339999","339966","339933","339900",
+				"3366FF","3366CC","336699","336666","336633","336600",
+				"3333FF","3333CC","333399","333366","333333","333300",
+				"3300FF","3300CC","330099","330066","330033","330000",
+				"00FFFF","00FFCC","00FF99","00FF66","00FF33","00FF00",
+				"00CCFF","00CCCC","00CC99","00CC66","00CC33","00CC00",
+				"0099FF","0099CC","009999","009966","009933","009900",
+				"0066FF","0066CC","006699","006666","006633","006600",
+				"0033FF","0033CC","003399","003366","003333","003300",
+				"0000FF","0000CC","000099","000066","000033","000000"
+			];
+
+			$(document).ready(function(){
+
+				// Build color grid (replaces ColdFusion cfloop)
+				var gridHTML = '';
+				var cnt = 0;
+				for (var i = 0; i < colors.length; i++) {
+					var c = colors[i];
+					if (cnt === 0) {
+						gridHTML += '<div title="" class="row show-grid">';
+					}
+					gridHTML += '<a href="#' + c + '" class="span1 thehex">#' + c + '</a>';
+					cnt++;
+					if (cnt === 5) {
+						gridHTML += '</div><div title="" class="row show-grid">&nbsp;</div>';
+						cnt = 0;
+					}
+				}
+				if (cnt > 0) {
+					gridHTML += '</div>';
+				}
+				document.getElementById('colorGrid').innerHTML = gridHTML;
+
+				// Populate dynamic text (replaces cfoutput)
+				document.getElementById('colorCount').textContent = colors.length;
+				document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+				// Loop all the hex codes and change each background color
+				$('.thehex').each(function(index) {
+					var thebg = $(this).text();
+					$(this).css("color","white").css("background-color",thebg);
+				});
+
+				// Gets the hex code from url anchor and sets it as background color
+				var url = $.url();
+				theAnch = url.attr('anchor');
+				$('body').css("background-color",'#' + theAnch);
+				$('#thefield').attr('value','#' + theAnch);
+				if (theAnch.length){
+					$('.js-copy').removeClass('hidden');
+				}
+
+				// If clicked change background color
+				$('.thehex').click(function(){
+					var thepbg = $(this).text();
+					$('body').css("background-color",thepbg);
+					$('.changewith').css("color",$(this).css("color"));
+					$('#thefield').attr('value',thepbg);
+					$(document).attr('title',thepbg + ' - hexcodes.link');
+					$('.js-copy').removeClass('hidden').addClass('tada');
+				});
+
+				// Change text color if background is dark or light
+				function isDark( color ) {
+					var match = /rgb\((\d+).*?(\d+).*?(\d+)\)/.exec(color);
+					return ( match[1] & 255 )
+						+ ( match[2] & 255 )
+						+ ( match[3] & 255 )
+						< 3 * 256 / 2;
+				}
+				$('.thehex').each(function() {
+					$(this).css("color", isDark($(this).css("background-color")) ? 'white' : 'black');
+				});
+
+				var clipboard = new Clipboard('.js-copy');
+
+				clipboard.on('success', function(e) {
+					console.log(e);
+					$(".alert-copied").show().addClass("animated fadeInLeft").one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function(){
+						$(this).removeClass("animated fadeInLeft");
+					}).delay(2500).fadeOut("slow");
+				});
+
+				clipboard.on('error', function(e) {
+					console.log(e);
+				});
+
+			});
+
+			$(window).scroll(function(){
+				$("#infobox").stop().animate({"marginTop": ($(window).scrollTop()) + "px"}, "slow" );
+			});
+		</script>
+
+		<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-95422-29', 'auto');
+  ga('send', 'pageview');
+		</script>
+	</head>
+
+	<body>
+		<div class="container-fluid" style="margin-top:15px;">
+
+			<div class="span4 offset1" id="infobox">
+
+				<a href="http://hexcodes.link" class="btn btn-primary">Hexcodes.link</a> <a href="#about" role="button" data-toggle="modal" class="btn btn-mini btn-inverse pull-right">?</a>
+
+				<p class="infotext well" style="padding:10px;">Click on one of the hexcodes to the <b>right</b> to change the page background.
+				</p>
+				<h2 class="changewith"><u>Sample Text</u></h2>
+				<p class="infotext bl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget commodo erat. Nullam sit amet arcu at nibh sagittis feugiat sed ut metus. Phasellus ornare facilisis luctus.</p>
+				<p class="infotext wh">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget commodo erat. Nullam sit amet arcu at nibh sagittis feugiat sed ut metus. Phasellus ornare facilisis luctus.</p>
+
+				<div class="input-prepend">
+					<span class="add-on">Color</span><input type="text" id="thefield" name="thefield" value=""><button class="btn btn-success js-copy hidden btn-copy animated" data-clipboard-target="#thefield"><i class="fa fa-clipboard"></i> Copy</button>
+				</div>
+				<div style="height: 50px;">
+					<div class="alert alert-success alert-copied text-center"><i class="fa fa-thumbs-o-up"></i> Text copied!</div>
+				</div>
+				<p style="margin-top:5px;">
+					<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+					<!-- hexcodes.link  responsive -->
+					<ins class="adsbygoogle"
+					     style="display:block"
+					     data-ad-client="ca-pub-6345235116680072"
+					     data-ad-slot="6314594713"
+					     data-ad-format="auto"></ins>
+					<script>
+					(adsbygoogle = window.adsbygoogle || []).push({});
+					</script>
+				</p>
+
+			</div>
+
+			<div class="span6" id="colorGrid">
+				<!-- Color swatches are generated here by JavaScript -->
+			</div>
+
+		</div>
+
+		<div class="modal hide fade" id="about" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&otimes;</button>
+				<h3 id="myModalLabel">About</h3>
+			</div>
+			<div class="modal-body">
+				<p>I originally built a page to show the contrast between two background and text colors. I extended it here to include all <span id="colorCount"></span> websafe colors.</p>
+				<p>Built using:
+					<ul>
+						<li><a href="http://twitter.github.com/bootstrap/" target="_blank">Bootstrap</a></li>
+						<li><a href="http://jquery.com/" target="_blank">jQuery</a></li>
+					</ul>
+					&copy; <span id="currentYear"></span> <a href="mailto:joe@joeapple.com">Joe Apple</a>
+				</p>
+			</div>
+			<div class="modal-footer">
+				<button class="btn" data-dismiss="modal" aria-hidden="true">Close</button>
+			</div>
+		</div>
+
+	</body>
+</html>
