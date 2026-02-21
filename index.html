@@ -6,6 +6,7 @@
 		<meta name="google" content="notranslate" />
 		<meta http-equiv="Content-Language" content="en_US" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 		<link href="//netdna.bootstrapcdn.com/twitter-bootstrap/2.1.1/css/bootstrap-combined.min.css" rel="stylesheet">
 		<meta name="description" content="A web application to help web developers and designers see how different background and text colors compliment each other." />
 		<meta name="keywords" content="html,css,hexcodes,color,black,white,readability,web design, web development,joe apple,jquery,bootstrap,design tool,free web app,freestuff" />
@@ -44,6 +45,21 @@
 			#thefield{width:65px;margin-left:70px;}
 			.btn-copy{margin-left: 10px;}
 			.alert-copied{display: none}
+		@media (max-width: 767px) {
+			#infobox {
+				margin-top: 0 !important;
+			}
+			#thefield {
+				width: 120px;
+				margin-left: 0;
+			}
+			.span1 {
+				min-height: 44px;
+				line-height: 44px;
+				font-size: 11px;
+				padding: 0 4px;
+			}
+		}
 		</style>
 		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
 		<link rel="stylesheet" href="animate.css">
@@ -170,7 +186,9 @@
 			});
 
 			$(window).scroll(function(){
-				$("#infobox").stop().animate({"marginTop": ($(window).scrollTop()) + "px"}, "slow" );
+				if ($(window).width() > 767) {
+					$("#infobox").stop().animate({"marginTop": ($(window).scrollTop()) + "px"}, "slow");
+				}
 			});
 		</script>
 
@@ -192,7 +210,7 @@
 
 				<a href="http://hexcodes.link" class="btn btn-primary">Hexcodes.link</a> <a href="#about" role="button" data-toggle="modal" class="btn btn-mini btn-inverse pull-right">?</a>
 
-				<p class="infotext well" style="padding:10px;">Click on one of the hexcodes to the <b>right</b> to change the page background.
+				<p class="infotext well" style="padding:10px;">Click on one of the hexcodes to change the page background color.
 				</p>
 				<h2 class="changewith"><u>Sample Text</u></h2>
 				<p class="infotext bl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget commodo erat. Nullam sit amet arcu at nibh sagittis feugiat sed ut metus. Phasellus ornare facilisis luctus.</p>

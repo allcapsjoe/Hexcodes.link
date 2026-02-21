@@ -11,11 +11,15 @@ The site is a single-page static HTML/JS app — no server required. On load, Ja
 ## Stack
 
 - HTML5 / vanilla JS
-- Bootstrap 2.1.1
+- Bootstrap 2.1.1 (includes responsive CSS — stacks columns at ≤767px)
 - jQuery 1.10.2
 - clipboard.js
 - Font Awesome 4.4.0
 - Google Analytics
+
+## Mobile Support
+
+The site is responsive on mobile. Bootstrap 2's built-in column stacking handles layout — the infobox stacks above the color grid on small screens. Color swatches have 44px tap targets, the copy input is properly sized, and the desktop-only scroll animation is disabled on mobile.
 
 ## History
 
