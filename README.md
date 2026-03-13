@@ -27,12 +27,11 @@ Open `index.html` directly in a browser, or serve the repo from any static file 
 
 ## Project Status
 
-This repo is the static version of the site. `index.cfm` is kept only as historical reference and is not the source of truth for current behavior.
+This is the static version of the site. The public repo only keeps the current static implementation.
 
 ## Repo Notes
 
 - `index.html` is the production entry point
-- `index.cfm` is preserved for historical reference only
 - `.github/workflows/update-changelog.yml` updates `CHANGELOG.md` on push and release events
 
 ## License
