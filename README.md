@@ -1,40 +1,40 @@
 # Hexcodes.link
 
-[Hexcodes.link](http://hexcodes.link)
+Hexcodes.link is a single-page static web app that displays all 216 web-safe hex color codes as clickable swatches. Selecting a swatch updates the page background, shows the hex value, and lets you copy it to the clipboard.
 
-A web tool for web developers and designers to visualize all 216 web-safe hex color codes and preview how background and text colors contrast against each other. Click any color swatch to change the page background. The selected hex code can be copied to clipboard.
+## Live Site
+
+- http://hexcodes.link/
 
 ## How It Works
 
-The site is a single-page static HTML/JS app — no server required. On load, JavaScript generates a grid of 216 web-safe color swatches (colors built from `00`, `33`, `66`, `99`, `CC`, `FF` steps across R, G, and B). Clicking a swatch sets the page background and shows the hex code in a copy field. Text contrast (black vs. white) is auto-detected based on background brightness.
+- The app generates the 216-color grid in the browser at runtime
+- The selected color is stored in the URL hash for shareable links
+- Text contrast automatically switches between black and white based on color brightness
 
 ## Stack
 
-- HTML5 / vanilla JS
-- Bootstrap 2.1.1 (includes responsive CSS — stacks columns at ≤767px)
-- jQuery 1.10.2
+- HTML5
+- Vanilla JavaScript with jQuery 1.10.2
+- Bootstrap 2.1.1
 - clipboard.js
 - Font Awesome 4.4.0
-- Google Analytics
+- GitHub Actions for changelog maintenance
 
-## Mobile Support
+## Local Use
 
-The site is responsive on mobile. Bootstrap 2's built-in column stacking handles layout — the infobox stacks above the color grid on small screens. Color swatches have 44px tap targets, the copy input is properly sized, and the desktop-only scroll animation is disabled on mobile.
+Open `index.html` directly in a browser, or serve the repo from any static file server.
 
-## History
+## Project Status
 
-- **2012** — Originally launched at `hexcod.es`
-- **~2013** — Domain lost (Spanish residency requirement to re-register `.es`); relaunched at `hexcodes.link`
-- **Originally built with ColdFusion** (`index.cfm`); converted to pure static HTML/JS (`index.html`) in 2026 — no server-side dependencies remain
+This repo is the static version of the site. `index.cfm` is kept only as historical reference and is not the source of truth for current behavior.
 
-## Files
+## Repo Notes
 
-| File | Purpose |
-|---|---|
-| `index.html` | Main application (entry point) |
-| `index.cfm` | Original ColdFusion source (kept for reference) |
-| `CHANGELOG.md` | Version history |
-| `jquery.url.js` | URL anchor parsing (reads hex from URL hash) |
-| `clipboard.min.js` | Copy-to-clipboard functionality |
-| `animate.css` | CSS animations for copy feedback |
-| `.github/workflows/update-changelog.yml` | Auto-updates CHANGELOG.md on push/release |
+- `index.html` is the production entry point
+- `index.cfm` is preserved for historical reference only
+- `.github/workflows/update-changelog.yml` updates `CHANGELOG.md` on push and release events
+
+## License
+
+MIT
