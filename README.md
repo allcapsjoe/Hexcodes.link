@@ -4,7 +4,7 @@ Hexcodes.link is a single-page static web app that displays all 216 web-safe hex
 
 ## Live Site
 
-- http://hexcodes.link/
+- https://tools.allcapsjoe.com/hexcodes/
 
 ## How It Works
 
